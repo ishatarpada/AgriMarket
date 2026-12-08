@@ -1,0 +1,20 @@
+# Python / Django
+.venv/
+__pycache__/
+*.py[cod]
+backend/.env
+backend/db.sqlite3
+backend/agrimarket_db
+backend/logs/
+backend/staticfiles/
+backend/media/
+
+# Node / React
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+
+# OS & backups
+.DS_Store
+backups/

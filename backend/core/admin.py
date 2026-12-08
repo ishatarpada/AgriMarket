@@ -1,0 +1,48 @@
+from django.contrib import admin
+
+from .models import (
+    Address,
+    BankDetail,
+    Cart,
+    CartItem,
+    Category,
+    FAQ,
+    Inventory,
+    Notification,
+    Order,
+    OrderItem,
+    Payment,
+    Permission,
+    Product,
+    ProductImage,
+    Role,
+    RolePermission,
+    SupportTicket,
+    User,
+    UserProfile,
+    UserRole,
+)
+
+for model in [
+    User,
+    UserProfile,
+    Role,
+    UserRole,
+    Permission,
+    RolePermission,
+    Category,
+    Product,
+    ProductImage,
+    Inventory,
+    BankDetail,
+    Address,
+    Cart,
+    CartItem,
+    Order,
+    OrderItem,
+    Payment,
+    Notification,
+    FAQ,
+    SupportTicket,
+]:
+    admin.site.register(model)
