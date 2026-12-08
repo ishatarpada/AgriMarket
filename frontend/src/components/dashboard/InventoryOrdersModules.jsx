@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import api from '../../api/client'
+import api, { asArray } from '../../api/client'
 import { useAuth } from '../../context/AuthContext'
 
 export function InventoryModule() {
@@ -9,9 +9,10 @@ export function InventoryModule() {
 
   const load = async () => {
     const res = await api.get('/inventory/')
-    setItems(res.data)
+    const list = asArray(res.data)
+    setItems(list)
     const map = {}
-    res.data.forEach((it) => {
+    list.forEach((it) => {
       map[it.product_id] = String(it.quantity)
     })
     setDrafts(map)
@@ -86,7 +87,7 @@ export function OrdersModule() {
 
   const load = async () => {
     const res = await api.get('/orders/')
-    setOrders(res.data)
+    setOrders(asArray(res.data))
   }
 
   useEffect(() => {

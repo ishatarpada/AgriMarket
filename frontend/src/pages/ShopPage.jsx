@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { PackageCheck, Search, ShoppingBag } from 'lucide-react'
-import api from '../api/client'
+import api, { asArray } from '../api/client'
 import { useAuth } from '../context/AuthContext'
 
 export default function ShopPage() {
@@ -20,11 +20,11 @@ export default function ShopPage() {
     if (category) params.category = category
     if (inStockOnly) params.in_stock = 'true'
     const res = await api.get('/products/', { params })
-    setProducts(res.data)
+    setProducts(asArray(res.data))
   }
 
   useEffect(() => {
-    api.get('/categories/').then((res) => setCategories(res.data)).catch(() => {})
+    api.get('/categories/').then((res) => setCategories(asArray(res.data))).catch(() => {})
   }, [])
 
   useEffect(() => {

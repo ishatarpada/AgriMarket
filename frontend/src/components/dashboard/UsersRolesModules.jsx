@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import api from '../../api/client'
+import api, { asArray } from '../../api/client'
 import { useAuth } from '../../context/AuthContext'
 
 export function UsersModule({ customersOnly = false }) {
@@ -10,7 +10,7 @@ export function UsersModule({ customersOnly = false }) {
 
   const load = async () => {
     const res = await api.get('/users/')
-    setUsers(res.data)
+    setUsers(asArray(res.data))
   }
 
   useEffect(() => {
@@ -152,8 +152,8 @@ export function RolesPolicyModule() {
 
   const load = async () => {
     const [rRes, pRes] = await Promise.all([api.get('/roles/'), api.get('/permissions/')])
-    setRoles(rRes.data)
-    setPermissions(pRes.data)
+    setRoles(asArray(rRes.data))
+    setPermissions(asArray(pRes.data))
   }
 
   useEffect(() => {

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { CheckCircle2, Edit3, PackageSearch, Plus, Trash2 } from 'lucide-react'
-import api from '../../api/client'
+import api, { asArray } from '../../api/client'
 import { useAuth } from '../../context/AuthContext'
 import ConfirmDialog from '../ConfirmDialog'
 
@@ -30,10 +30,11 @@ export default function ProductsModule() {
       api.get('/products/', { params: isAdmin ? {} : { scope: 'mine' } }),
       api.get('/categories/'),
     ])
-    setProducts(prodRes.data)
-    setCategories(catRes.data)
-    if (catRes.data.length > 0 && !form.category) {
-      setForm((prev) => ({ ...prev, category: String(catRes.data[0].id) }))
+    const catList = asArray(catRes.data)
+    setProducts(asArray(prodRes.data))
+    setCategories(catList)
+    if (catList.length > 0 && !form.category) {
+      setForm((prev) => ({ ...prev, category: String(catList[0].id) }))
     }
   }
 

@@ -12,8 +12,12 @@ export function AuthProvider({ children }) {
     try {
       await api.get('/auth/csrf/')
       const res = await api.get('/auth/me/')
-      setUser(res.data.user)
-      setSessionExpired(false)
+      if (!res.data?.user) {
+        setUser(null)
+      } else {
+        setUser(res.data.user)
+        setSessionExpired(false)
+      }
     } catch {
       setUser(null)
     } finally {

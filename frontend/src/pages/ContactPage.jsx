@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { CheckCircle2, Mail, MessageSquare } from 'lucide-react'
-import api from '../api/client'
+import api, { asArray } from '../api/client'
 
 export default function ContactPage() {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' })
@@ -9,7 +9,7 @@ export default function ContactPage() {
   const [faqs, setFaqs] = useState([])
 
   useEffect(() => {
-    api.get('/faqs/').then((res) => setFaqs(res.data)).catch(() => {})
+    api.get('/faqs/').then((res) => setFaqs(asArray(res.data))).catch(() => {})
   }, [])
 
   const handleSubmit = async (e) => {

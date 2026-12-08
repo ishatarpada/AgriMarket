@@ -7,6 +7,10 @@ function getCookie(name) {
   return ''
 }
 
+export function asArray(value) {
+  return Array.isArray(value) ? value : []
+}
+
 const api = axios.create({
   baseURL: '/api/v1',
   withCredentials: true,
@@ -29,7 +33,16 @@ api.interceptors.request.use((config) => {
 })
 
 api.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    const contentType = response.headers?.['content-type'] || ''
+    if (
+      typeof response.data === 'string' &&
+      (contentType.includes('text/html') || response.data.trimStart().startsWith('<'))
+    ) {
+      return Promise.reject(new Error('API returned HTML instead of JSON. Check backend proxy URL.'))
+    }
+    return response
+  },
   (error) => {
     if (error.response?.status === 401 && !error.config?.url?.includes('/auth/login/')) {
       window.dispatchEvent(new CustomEvent('agrimarket:session-expired'))

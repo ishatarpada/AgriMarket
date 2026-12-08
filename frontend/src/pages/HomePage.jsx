@@ -14,7 +14,7 @@ import {
   Truck,
   UserCheck,
 } from 'lucide-react'
-import api from '../api/client'
+import api, { asArray } from '../api/client'
 
 const ROLE_CARDS = [
   { icon: Tractor, role: 'Farmer', desc: 'List seasonal harvests, upload photos, track stock, and fulfill orders directly.' },
@@ -31,9 +31,9 @@ export default function HomePage() {
   const [faqs, setFaqs] = useState([])
 
   useEffect(() => {
-    api.get('/products/').then((res) => setProducts(res.data.slice(0, 4))).catch(() => {})
-    api.get('/categories/').then((res) => setCategories(res.data)).catch(() => {})
-    api.get('/faqs/').then((res) => setFaqs(res.data.slice(0, 3))).catch(() => {})
+    api.get('/products/').then((res) => setProducts(asArray(res.data).slice(0, 4))).catch(() => {})
+    api.get('/categories/').then((res) => setCategories(asArray(res.data))).catch(() => {})
+    api.get('/faqs/').then((res) => setFaqs(asArray(res.data).slice(0, 3))).catch(() => {})
   }, [])
 
   return (

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import api from '../../api/client'
+import api, { asArray } from '../../api/client'
 import { useAuth } from '../../context/AuthContext'
 
 export function SupportModule() {
@@ -10,7 +10,7 @@ export function SupportModule() {
 
   const load = async () => {
     const res = await api.get('/support-tickets/')
-    setTickets(res.data)
+    setTickets(asArray(res.data))
   }
 
   useEffect(() => {
@@ -105,8 +105,8 @@ export function ProfileModule() {
 
   const load = async () => {
     const [bRes, nRes] = await Promise.all([api.get('/bank-details/'), api.get('/notifications/')])
-    setBankDetails(bRes.data)
-    setNotifications(nRes.data)
+    setBankDetails(asArray(bRes.data))
+    setNotifications(asArray(nRes.data))
   }
 
   useEffect(() => {

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AlertCircle, CheckCircle2, CreditCard, MapPin, ShoppingBag, Trash2, XCircle } from 'lucide-react'
-import api from '../api/client'
+import api, { asArray } from '../api/client'
 
 export default function CartCheckoutPage() {
   const [step, setStep] = useState('cart')
@@ -16,10 +16,11 @@ export default function CartCheckoutPage() {
 
   const loadData = async () => {
     const [cartRes, addrRes] = await Promise.all([api.get('/cart/'), api.get('/addresses/')])
-    setCart(cartRes.data)
-    setAddresses(addrRes.data)
-    if (addrRes.data.length > 0 && !selectedAddressId) {
-      setSelectedAddressId(String(addrRes.data[0].id))
+    setCart(cartRes.data?.items ? cartRes.data : { items: [], subtotal: '0.00' })
+    const addrList = asArray(addrRes.data)
+    setAddresses(addrList)
+    if (addrList.length > 0 && !selectedAddressId) {
+      setSelectedAddressId(String(addrList[0].id))
     }
   }
 
